@@ -38,6 +38,7 @@ Ce sont aussi surtout des inspirations niveau post-processing et choix de musiqu
 
 # Techniques
 ## Bloom
+## Glitches
 ## Camera Shaking
 ## Flou radial sur les bords de l'écran
 ## Cuts en Fade-in et Fade-out en noir (ou toute autre couleur)

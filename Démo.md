@@ -36,15 +36,16 @@ Ce sont aussi surtout des inspirations niveau post-processing et choix de musiqu
   Pour: C'est du Sci-Fi Power Metal, donc c'est sûr qu'on n'aura pas de problème de goûts musicaux ici :)  
   Contre: Il y a du chant distrayant.
 
-# Techniques implémentées
+# :white_check_mark:  Techniques implémentées
+
 ## Bloom
 Via `PostFX_FragmentPass`. Voir la GUI.
 ## Cuts en Fade-in et Fade-out en noir (ou toute autre couleur)
-Via `PostFX_ComputePass`: Agir sur `m_FinalTouchMul` et `m_FinalTouchAdd` pour change les coefficent qui, respetivement, multiplient et s'ajoutent aux pixels au dernier moment.
+Via `PostFX_ComputePass`: Agir sur `m_FinalTouchMul` et `m_FinalTouchAdd` pour changer les coefficent qui, respectivement, multiplient et s'ajoutent aux pixels au dernier moment.
 ## Flashs à base de correction Gamma
 Via `PostFX_ComputePass`: Agir sur `m_Gamma`.
 
-# Techniques pas encore implémentées
+# :unicorn:  Techniques pas encore implémentées
 ## Glitches
 Devrait être fait via `PostFX_ComputePass` (shader: `postFX.cs.glsl`).
 Il suffit de dire que, sur certaines lignes/colonnes, on utilise pour position décalée pour charger le pixel.

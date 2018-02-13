@@ -40,10 +40,18 @@ Ce sont aussi surtout des inspirations niveau post-processing et choix de musiqu
 
 ## Bloom
 Via `PostFX_FragmentPass`. Voir la GUI.
+
 ## Cuts en Fade-in et Fade-out en noir (ou toute autre couleur)
-Via `PostFX_ComputePass`: Agir sur `m_FinalTouchMul` et `m_FinalTouchAdd` pour changer les coefficent qui, respectivement, multiplient et s'ajoutent aux pixels au dernier moment.
+Via `PostFX_ComputePass`: Agir sur `m_FinalTouchMul` et `m_FinalTouchAdd` pour changer les coefficent qui, 
+respectivement, multiplient et s'ajoutent aux pixels au dernier moment.
+
 ## Flashs à base de correction Gamma
 Via `PostFX_ComputePass`: Agir sur `m_Gamma`.
+
+## Skyboxes
+Fait. On a une skybox pour l'instant, mais on peut en créer autant qu'on veut.
+Plus précisément, on n'a *qu'un seul* objet Skybox, mais on peut changer la CubeMapTexture qu'il utilise.
+On aurait une CubMapTexture par skybox souhaitée.
 
 # :unicorn:  Techniques pas encore implémentées
 ## Glitches
@@ -63,41 +71,6 @@ Pendant qu'on y est, on pourrait faire que le point de focus puisse être autre 
 
 ## Rendu de texte
 Pas sûr qu'on fera du vrai rendu de texte. Mais on peut charger des textures qui contiennent le texte qu'on veut mettre, et les rendre avec un full-screen quad.
-
-## Skybox
-Presque obligé quand on est dans l'espace (ou tout autre en fait).
-
-La façon moderne de faire est d'utiliser une Cube Map Texture, un type de texture fait exprès pour les skyboxes: C'est une texture qui stocke 6 images, une pour chaque face du cube.
-
-Ca justifie la création d'une classe `GLCubeMapTexture`, un peu calquée sur `GLTexture2D` de `glmlv`.
-Le code est environ : 
-
-```C
-    const GLuint level = 0;
-    const GLenum internalFormat = GL_RGBA, format = GL_RGBA;
-    const GLenum type = GL_UNSIGNED_BYTE;
-
-    GLuint cubemap = 0;
-    glGenTextures(1, &cubemap);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, cubemap);
-    // Envoyer chacune des 6 faces. Les variables img_* sont des pointeurs de pixels.
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X, level, internalFormat, w, h, 0, format, type, img_px);
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_Y, level, internalFormat, w, h, 0, format, type, img_py);
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_Z, level, internalFormat, w, h, 0, format, type, img_pz);
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_X, level, internalFormat, w, h, 0, format, type, img_nx);
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_Y, level, internalFormat, w, h, 0, format, type, img_ny);
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_Z, level, internalFormat, w, h, 0, format, type, img_nz);
-```
-
-Fragment Shader : 
-```glsl
-uniform samplerCube uCubemap;
-in vec3 vNormal;
-out vec4 fColor;
-void main() {
-    fColor = textureCube(uCubeMap, vNormal);
-}
-```
 
 ## Particules
 

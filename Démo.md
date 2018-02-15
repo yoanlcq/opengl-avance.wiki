@@ -1,3 +1,7 @@
+# Autres infos
+
+BPM = 170
+
 # :white_check_mark:  Techniques implémentées
 
 ## Bloom

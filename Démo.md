@@ -21,6 +21,13 @@ On aurait une CubMapTexture par skybox souhaitée.
 ## Flou radial sur les bords de l'écran
 Fait. Un peu moche et améliorable, mais on peut dire que c'est bon à moins qu'on voit à un moment que c'est vraiment dégueu.
 
+## Particules
+
+Utiliser des Point Sprites. C'est à dire que : 
+- On dessine des `GL_POINTS` au lieu de `GL_TRIANGLES`;
+- Vertex Shader: On écrit dans `gl_PointSize`;
+- Fragment Shader: On lit la variable `gl_PointCoord`, et d'après elle, on calcule la valeur du fragment. Selon ce qu'on fait avec, on peut aboutir à des disques remplis. Puis on peut améliorer pour qu'ils soient un peu floutés sur les bords, et on peut aussi faire varier la couleur d'après la distance du fragment par rapport au centre du cercle.
+
 # :unicorn:  Techniques pas encore implémentées
 ## Glitches
 Devrait être fait via `PostFX_ComputePass` (shader: `postFX.cs.glsl`).
@@ -38,10 +45,3 @@ Y'a deux possibilités: Soit on modifie `ViewController` pour avoir les membres 
 
 ## Rendu de texte
 Pas sûr qu'on fera du vrai rendu de texte. Mais on peut charger des textures qui contiennent le texte qu'on veut mettre, et les rendre avec un full-screen quad.
-
-## Particules
-
-Utiliser des Point Sprites. C'est à dire que : 
-- On dessine des `GL_POINTS` au lieu de `GL_TRIANGLES`;
-- Vertex Shader: On écrit dans `gl_PointSize`;
-- Fragment Shader: On lit la variable `gl_PointCoord`, et d'après elle, on calcule la valeur du fragment. Selon ce qu'on fait avec, on peut aboutir à des disques remplis. Puis on peut améliorer pour qu'ils soient un peu floutés sur les bords, et on peut aussi faire varier la couleur d'après la distance du fragment par rapport au centre du cercle.
